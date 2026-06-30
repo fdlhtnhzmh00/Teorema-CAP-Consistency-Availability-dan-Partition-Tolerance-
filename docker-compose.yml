@@ -1,0 +1,34 @@
+version: '3.8'
+
+networks:
+  cap-dist-net:
+    name: cap-dist-net
+    driver: bridge
+
+services:
+  mongo-node1:
+    image: mongo:latest
+    container_name: mongo-node1
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    networks:
+      - cap-dist-net
+
+  mongo-node2:
+    image: mongo:latest
+    container_name: mongo-node2
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    networks:
+      - cap-dist-net
+
+  mongo-node3:
+    image: mongo:latest
+    container_name: mongo-node3
+    command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
+    networks:
+      - cap-dist-net
+
+  cassandra-node1:
+    image: cassandra:latest
+    container_name: cassandra-node1
+    networks:
+      - cap-dist-net
